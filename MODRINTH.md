@@ -24,3 +24,5 @@ SharpUI is purely visual. It only changes menus, sends nothing to the server and
 - Client-side only. Not needed on servers.
 - Requires Fabric Loader. Fabric API is not required.
 - Works with mods that use vanilla buttons and menus: their screens get the SharpUI look automatically.
+- Tested with Sodium, Iris, Sodium Extra, Reese's Sodium Options, Lithium, ImmediatelyFast, Entity Culling, FerriteCore, LambDynamicLights, Mod Menu, Cloth Config and AppleSkin.
+- Mod Menu: open SharpUI's settings from its config button.

@@ -15,6 +15,11 @@
 	"license": "MIT",
 	"icon": "assets/sharpui/icon.png",
 	"environment": "client",
+	"entrypoints": {
+		"modmenu": [
+			"dev.sharpui.compat.ModMenuCompat"
+		]
+	},
 	"mixins": [
 		"sharpui.mixins.json"
 	],
@@ -22,5 +27,12 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
 		"java": ">=25"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.github_releases": "https://github.com/versap/SharpUI/releases"
+			}
+		}
 	}
 }
