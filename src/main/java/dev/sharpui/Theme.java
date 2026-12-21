@@ -2,7 +2,6 @@ package dev.sharpui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 /**
  * Every colour and shape rule SharpUI uses lives here.
@@ -63,7 +62,7 @@ public final class Theme {
 
 	/** An RGB colour with the given alpha (0-255). */
 	private static int argb(int alpha, int rgb) {
-		return (Mth.clamp(alpha, 0, 255) << 24) | (rgb & 0xFFFFFF);
+		return (Math.clamp(alpha, 0, 255) << 24) | (rgb & 0xFFFFFF);
 	}
 
 	/** Like argb() but the alpha is scaled by the user's opacity setting. */

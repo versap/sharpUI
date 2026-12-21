@@ -5,13 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.reporting.DraftIconButton;
 import net.minecraft.network.chat.Component;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,7 +37,6 @@ public abstract class PauseScreenMixin extends Screen {
 	@Unique private static final int ICON_MAX_WIDTH = 24;
 
 	@Shadow @Final private boolean showPauseMenu;
-	@Shadow private @Nullable Button disconnectButton;
 
 	@Unique private int sharpui$x0, sharpui$y0, sharpui$x1, sharpui$y1;
 	@Unique private int sharpui$laidOutCount = -1;
@@ -55,7 +53,7 @@ public abstract class PauseScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-	private void sharpui$background(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void sharpui$background(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		ci.cancel();
 		if (!this.showPauseMenu) return;
 
@@ -75,13 +73,16 @@ public abstract class PauseScreenMixin extends Screen {
 	@Unique
 	private void sharpui$layout() {
 		StringWidget title = null;
+		AbstractWidget disconnect = null;
 		List<AbstractWidget> rows = new ArrayList<>();
 		List<AbstractWidget> icons = new ArrayList<>();
 
 		for (GuiEventListener child : this.children()) {
 			if (child instanceof StringWidget s) {
 				title = s;
-			} else if (child instanceof AbstractWidget w && w != this.disconnectButton && w.visible) {
+			} else if (child instanceof DraftIconButton d) {
+				disconnect = d; // the Disconnect / Save and Quit button
+			} else if (child instanceof AbstractWidget w && w.isVisible()) {
 				(w.getWidth() <= ICON_MAX_WIDTH ? icons : rows).add(w);
 			}
 		}
@@ -91,7 +92,7 @@ public abstract class PauseScreenMixin extends Screen {
 		if (title != null) contentHeight += title.getHeight() + SECTION_GAP;
 		if (!rows.isEmpty()) contentHeight += rows.size() * ROW_HEIGHT + (rows.size() - 1) * ROW_GAP;
 		if (!icons.isEmpty()) contentHeight += SECTION_GAP + ROW_HEIGHT;
-		if (this.disconnectButton != null) contentHeight += SECTION_GAP + ROW_HEIGHT;
+		if (disconnect != null) contentHeight += SECTION_GAP + ROW_HEIGHT;
 
 		int panelHeight = contentHeight + PADDING * 2;
 		this.sharpui$x0 = (this.width - PANEL_WIDTH) / 2;
@@ -127,9 +128,9 @@ public abstract class PauseScreenMixin extends Screen {
 			y += ROW_HEIGHT;
 		}
 
-		if (this.disconnectButton != null) {
+		if (disconnect != null) {
 			y += SECTION_GAP;
-			this.disconnectButton.setRectangle(rowWidth, ROW_HEIGHT, left, y);
+			disconnect.setRectangle(rowWidth, ROW_HEIGHT, left, y);
 		}
 	}
 }

@@ -3,8 +3,10 @@
 	"id": "sharpui",
 	"version": "${version}",
 	"name": "SharpUI",
-	"description": "Flat, sharp, see-through menus. Removes panoramas, blur and background textures. Gameplay HUD and inventories stay vanilla.",
-	"authors": [],
+	"description": "Clean, sharp, see-through menus for PvP players. Flat or glass style, custom colours and presets. Removes panoramas, blur and background textures. The HUD and inventories stay vanilla.",
+	"authors": [
+		"SharpUI contributors"
+	],
 	"license": "MIT",
 	"icon": "assets/sharpui/icon.png",
 	"environment": "client",
@@ -13,7 +15,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "~26.4.1",
 		"java": ">=25"
 	}
 }

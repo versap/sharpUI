@@ -13,19 +13,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ScreenMixin {
 	/** Turn SharpUI on only while a menu screen draws itself. */
 	@Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"))
-	private void sharpui$begin(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void sharpui$begin(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		dev.sharpui.SharpConfig.ensureLoaded();
 		SharpState.active = SharpState.shouldStyle((Screen) (Object) this);
 	}
 
 	@Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("RETURN"))
-	private void sharpui$end(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void sharpui$end(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		SharpState.active = false;
 	}
 
 	/** No panorama: a soft navy-to-purple gradient instead. */
 	@Inject(method = "extractPanorama", at = @At("HEAD"), cancellable = true)
-	private void sharpui$noPanorama(GuiGraphicsExtractor graphics, float a, CallbackInfo ci) {
+	private void sharpui$noPanorama(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (!SharpState.active) return;
 		graphics.fillGradient(0, 0, graphics.guiWidth(), graphics.guiHeight(), Theme.BG_TOP, Theme.BG_BOTTOM);
 		ci.cancel();
