@@ -2,6 +2,22 @@
 
 Clean, sharp, see-through menus for Minecraft (Fabric). Built for PvP players who want a quiet, fast UI.
 
+[![Download for 26.4.1](https://img.shields.io/badge/Download-Minecraft%2026.4.1-2b1b4a?style=for-the-badge&logo=github)](https://github.com/versap/sharpUI/releases/download/v0.1.0/sharpui-0.1.0%2B26.4.1.jar)
+[![Download for 26.3](https://img.shields.io/badge/Download-Minecraft%2026.3-0b1226?style=for-the-badge&logo=github)](https://github.com/versap/sharpUI/releases/download/v0.1.0/sharpui-0.1.0%2B26.3.jar)
+
+## Download
+
+| Minecraft | Download |
+|---|---|
+| **26.4.1** | [sharpui-0.1.0+26.4.1.jar](https://github.com/versap/sharpUI/releases/download/v0.1.0/sharpui-0.1.0%2B26.4.1.jar) |
+| **26.3** | [sharpui-0.1.0+26.3.jar](https://github.com/versap/sharpUI/releases/download/v0.1.0/sharpui-0.1.0%2B26.3.jar) |
+
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for your Minecraft version.
+2. Download the jar for your Minecraft version above.
+3. Put it in your `.minecraft/mods` folder. Fabric API is **not** needed.
+
+All versions and changelogs are on the [Releases page](https://github.com/versap/sharpUI/releases).
+
 SharpUI removes things instead of adding them. Panoramas, background blur, dirt textures and splash text are gone, and every menu button, slider and text box becomes a plain box. **While you're playing, nothing changes:** the HUD, hotbar, inventories, containers and chat stay vanilla.
 
 ## Features
@@ -21,8 +37,9 @@ Open it from **Options → SharpUI Settings...**
 | Minecraft | Fabric Loader | Java |
 |---|---|---|
 | 26.4.1 | 0.20.1+ | 25+ |
+| 26.3 | 0.20.1+ | 25+ |
 
-A 26.3 build is in git under the tag `v0.1.0+26.3`.
+The 26.3 source is on the `mc/26.3` branch.
 
 ## Compatibility
 
