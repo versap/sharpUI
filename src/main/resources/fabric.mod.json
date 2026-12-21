@@ -5,8 +5,13 @@
 	"name": "SharpUI",
 	"description": "Clean, sharp, see-through menus for PvP players. Flat or glass style, custom colours and presets. Removes panoramas, blur and background textures. The HUD and inventories stay vanilla.",
 	"authors": [
-		"SharpUI contributors"
+		"versap"
 	],
+	"contact": {
+		"homepage": "https://github.com/versap/SharpUI",
+		"sources": "https://github.com/versap/SharpUI",
+		"issues": "https://github.com/versap/SharpUI/issues"
+	},
 	"license": "MIT",
 	"icon": "assets/sharpui/icon.png",
 	"environment": "client",
