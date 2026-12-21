@@ -26,7 +26,7 @@ This is the 26.3 branch. The 26.4.1 version is on `main`.
 
 ## Compatibility
 
-Tested together on Minecraft 26.4.1 (81 mods loaded, no conflicts):
+Tested together on Minecraft 26.3 (81 mods loaded, no conflicts):
 
 Sodium, Iris, Sodium Extra, Reese's Sodium Options, Lithium, ImmediatelyFast, Entity Culling, FerriteCore, LambDynamicLights, Mod Menu, Cloth Config, AppleSkin, Fabric API.
 
