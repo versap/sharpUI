@@ -20,6 +20,32 @@ All versions and changelogs are on the [Releases page](https://github.com/versap
 
 SharpUI removes things instead of adding them. Panoramas, background blur, dirt textures and splash text are gone, and every menu button, slider and text box becomes a plain box. **While you're playing, nothing changes:** the HUD, hotbar, inventories, containers and chat stay vanilla.
 
+## What it changes
+
+SharpUI only changes how menus look: the title screen, options, escape menu, world and server lists, and other non-gameplay screens.
+
+- The HUD, hotbar, inventories, chests, chat, scoreboard and tab list are left completely vanilla.
+- It's client-side only and doesn't send anything to servers.
+
+All of its changes to the game are in [`src/main/java/dev/sharpui/mixin`](src/main/java/dev/sharpui/mixin):
+
+| File | What it changes |
+|---|---|
+| `GuiGraphicsExtractorMixin` | Draws menu buttons, sliders, text boxes and menu backgrounds as flat boxes instead of textures, only while a menu screen is open |
+| `ScreenMixin` | Turns the styling on while a menu is drawing; replaces the panorama with a gradient; removes menu blur |
+| `PauseScreenMixin` | Arranges the escape menu's existing buttons in one centred panel |
+| `OptionsScreenMixin` | Adds a "SharpUI Settings..." button to Options |
+| `SplashRendererMixin` | Hides the yellow splash text on the title screen |
+
+### Checksums
+
+SHA-256 checksums of the release jars. In PowerShell, `Get-FileHash <file> -Algorithm SHA256` shows a file's checksum.
+
+| File | SHA-256 |
+|---|---|
+| `sharpui-0.1.0+26.4.1.jar` | `90a08fd05fd6605bcecba7de06b8cbaa96b74d143a6b40d58d7de7f84fc514c5` |
+| `sharpui-0.1.0+26.3.jar` | `5a944d9951239b2a0028e38123c4a6405c72419cb17b64178c3df0add4e2ae2a` |
+
 ## Features
 
 - **Flat or Glass style.** Flat is solid boxes with a white hover bar. Glass is see-through boxes with a light edge and top highlight.
