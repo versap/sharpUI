@@ -24,13 +24,23 @@ Open it from **Options → SharpUI Settings...**
 
 A 26.3 build is in git under the tag `v0.1.0+26.3`.
 
+## Compatibility
+
+Tested together on Minecraft 26.4.1 (81 mods loaded, no conflicts):
+
+Sodium, Iris, Sodium Extra, Reese's Sodium Options, Lithium, ImmediatelyFast, Entity Culling, FerriteCore, LambDynamicLights, Mod Menu, Cloth Config, AppleSkin, Fabric API.
+
+- **Mod Menu:** SharpUI's config button opens its settings. Mod Menu's Mods button goes into the escape menu panel automatically.
+- **Sodium / Iris:** their own settings screens keep their look and draw over SharpUI's background.
+- Screens from other mods that use vanilla buttons and lists get the SharpUI look automatically.
+
 ## Building
 
 ```
 ./gradlew build
 ```
 
-The jar is written to `build/libs/`. Run a test client with `./gradlew runClient`.
+The jar is written to `build/libs/`. Run a test client with `./gradlew runClient`. The test client also loads the popular mods listed above (versions in `gradle.properties`); use `./gradlew runClient -PtestMods=false` for SharpUI on its own.
 
 ## Config
 

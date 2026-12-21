@@ -6,10 +6,46 @@ base {
 	archivesName = 'sharpui'
 }
 
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	// No Fabric API on purpose: SharpUI only needs Loader + mixins.
+
+	// Optional Mod Menu integration (compile against its API; not required at runtime).
+	compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+
+	// Popular mods loaded into the dev client only (./gradlew runClient), to test compatibility.
+	// Turn off with -PtestMods=false. None of these are bundled or required.
+	if (project.findProperty("testMods") != "false") {
+		runtimeOnly "maven.modrinth:fabric-api:${project.test_fabric_api}"
+		runtimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+		runtimeOnly "maven.modrinth:placeholder-api:${project.test_placeholder_api}"
+		runtimeOnly "maven.modrinth:sodium:${project.test_sodium}"
+		runtimeOnly "maven.modrinth:iris:${project.test_iris}"
+		runtimeOnly "maven.modrinth:sodium-extra:${project.test_sodium_extra}"
+		runtimeOnly "maven.modrinth:reeses-sodium-options:${project.test_reeses_sodium_options}"
+		runtimeOnly "maven.modrinth:lithium:${project.test_lithium}"
+		runtimeOnly "maven.modrinth:immediatelyfast:${project.test_immediatelyfast}"
+		runtimeOnly "maven.modrinth:entityculling:${project.test_entityculling}"
+		runtimeOnly "maven.modrinth:lambdynamiclights:${project.test_lambdynamiclights}"
+		runtimeOnly "maven.modrinth:ferrite-core:${project.test_ferrite_core}"
+		runtimeOnly "maven.modrinth:cloth-config:${project.test_cloth_config}"
+		runtimeOnly "maven.modrinth:appleskin:${project.test_appleskin}"
+	}
 }
 
 processResources {
